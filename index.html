@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Arianna ❤️</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+.card {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    max-width: 420px;
+    position: relative;
+    z-index: 2;
+}
+h1 { font-size: 2em; margin-bottom: 10px; }
+p { font-size: 1.1em; margin-bottom: 25px; }
+button {
+    background: white;
+    color: #ff4f81;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px;
+}
+button:hover { transform: scale(1.1); }
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Hey Arianna 💖</h1>
+    <p>I made something just for you…</p>
+    <button onclick="nextStep()">Open It</button>
+</div>
+
+<script>
+function nextStep() {
+    document.querySelector('.card').innerHTML = `
+        <h1>You make my days better 🌸</h1>
+        <p>So I wanted to ask you something special…</p>
+        <button onclick="askValentine()">Click to see</button>
+    `;
+}
+function askValentine() {
+    document.querySelector('.card').innerHTML = `
+        <h1>Arianna, will you be my Valentine? 💘</h1>
+        <button onclick="sayYes()">Yes 💖</button>
+        <button onclick="moveNo(this)">No 🙈</button>
+    `;
+}
+function sayYes() {
+    document.querySelector('.card').innerHTML = `
+        <h1>BEST ANSWER EVER 🥳❤️</h1>
+        <p>You just made me really, really happy.</p>
+    `;
+}
+function moveNo(button) {
+    button.style.position = "absolute";
+    button.style.top = Math.random() * window.innerHeight + "px";
+    button.style.left = Math.random() * window.innerWidth + "px";
+}
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 12) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
